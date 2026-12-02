@@ -4,7 +4,7 @@
  *
  * 月球儀にカーソルを合わせたとき、「1日の温度（アニメーション）」レイヤーの値を出すための
  * 遅延読み込みルックアップ。JSON は webapp/react/scripts/gen_diurnal_lookup.py が
- * data/diviner_global.csv.gz から3度グリッドに間引いて生成する（各セルに現地時間0〜23時の
+ * data/diviner_global.csv.gz から1度グリッドに間引いて生成する（各セルに現地時間0〜23時の
  * 実測カーブをそのまま持つ。色からの逆算はしない＝焼いたPNGフレームと同じ考え方）。
  *
  * PNG24枚（約8.6MB）と同様この層を選んだときだけ読みに行く（常にバンドルへ含めない）。
@@ -29,12 +29,30 @@ function wrapLonDelta(a: number, b: number): number {
   return d;
 }
 
-/** lat, lon にいちばん近いセルの24時間カーブ（t00..t23）を返す。 */
+// セルを (緯度の行, 経度の列) で直接引くための索引。カーソルを動かすたびに全セルを走査しない。
+const indexCache = new WeakMap<DiurnalLookupJson, Map<number, number[]>>();
+function indexOf(data: DiurnalLookupJson): Map<number, number[]> {
+  let m = indexCache.get(data);
+  if (!m) {
+    m = new Map();
+    const nLon = Math.round(360 / data.step);
+    for (const c of data.cells) {
+      m.set(Math.floor((c[0] + 90) / data.step) * nLon + Math.floor((c[1] + 180) / data.step), c);
+    }
+    indexCache.set(data, m);
+  }
+  return m;
+}
+
+/** lat, lon を含むセルの24時間カーブ（t00..t23）を返す（なければ最近傍）。 */
 function nearestCurve(data: DiurnalLookupJson, lat: number, lon: number): number[] | null {
   const lonN = ((lon + 180) % 360 + 360) % 360 - 180;
-  let best: number[] | null = null;
+  const nLon = Math.round(360 / data.step);
+  const row = Math.min(Math.round(180 / data.step) - 1, Math.max(0, Math.floor((lat + 90) / data.step)));
+  const col = Math.min(nLon - 1, Math.max(0, Math.floor((lonN + 180) / data.step)));
+  let best: number[] | null = indexOf(data).get(row * nLon + col) ?? null;
   let bestD = Infinity;
-  for (const c of data.cells) {
+  for (const c of best ? [] : data.cells) {
     const dLat = Math.abs(c[0] - lat);
     if (dLat > data.step * 2 && best) continue;
     const dLon = wrapLonDelta(c[1], lonN) * Math.cos((lat * Math.PI) / 180);

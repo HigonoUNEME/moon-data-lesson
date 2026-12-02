@@ -35,7 +35,7 @@ webapp/react/public/textures/sun_2k.jpg           — 同、太陽（実際の�
 data/SOURCES.md を参照）
 ================================================================================
 
-  craters_subset.csv          パブリックドメイン (NASA PDS / USGS。Robbins 2018)
+  craters_subset.csv          パブリックドメイン (NASA PDS / USGS。Robbins 2019)
   craters_3d.csv              CC BY 4.0 (Wang, Wu, Xue, Li & Ma 2021)
                               https://creativecommons.org/licenses/by/4.0/
                               改変: 直径10km以上に抽出・列名変更・CSV化
@@ -54,7 +54,7 @@ data/SOURCES.md を参照）
                               日照率: Mazarico ほか 2011。傾斜 slope_deg: LOLA GDR
                               LDSM (240m基線)。改変: 約1kmブロックで整理・緯度経度に投影
   moon_geology_grid.csv       パブリックドメイン (USGS。Fortezzo ほか 2020,
-                              Unified Geologic Map of the Moon, SIM 3316)。
+                              Unified Geologic Map of the Moon, 51st LPSC #2760)。
                               改変: ポリゴンを1度グリッド64,800点に空間結合
   landing_sites.csv           パブリックドメイン (NASA/USGS 座標。Wagner ほか 2017
                               ほか)。手キュレーションの一覧表 (29件)

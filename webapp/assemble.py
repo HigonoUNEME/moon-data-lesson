@@ -11,6 +11,7 @@ GitHub Actions（.github/workflows/deploy-pages.yml）から呼ばれる。ロ�
 `python webapp/assemble.py && jupyter lite build --contents webapp/content` で確認できる。
 """
 import argparse
+import codecs
 import csv
 import gzip
 import html
@@ -66,9 +67,9 @@ FETCH_LIST = (
 CATALOG = {
     "craters_subset.csv": (
         "クレーターの緯度経度・直径・形",
-        "月クレーターDB（Robbins 2018）から直径8km以上を抽出。離心率・扁平率で「どれくらい丸いか」がわかる。",
+        "月クレーターDB（Robbins 2019）から直径8km以上を抽出。離心率・扁平率で「どれくらい丸いか」がわかる。",
         "パブリックドメイン（NASA PDS / USGS）",
-        "Robbins, S. J. (2018), JGR Planets 123. NASA PDS Annex / USGS Astrogeology"),
+        "Robbins, S. J. (2019), JGR Planets 124, 871–892. NASA PDS Annex / USGS Astrogeology"),
     "craters_3d.csv": (
         "クレーターの直径と深さ",
         "3D形態情報つきカタログ（Wang ほか 2021、査読付き）から直径10km以上。複数のグローバルDEMからガウスフィットで深さを算出。"
@@ -94,14 +95,14 @@ CATALOG = {
         "LRO LOLA Team (NASA GSFC / MIT)。日照: Mazarico ほか (2011), Icarus 211。傾斜: LOLA GDR LDSM (PDS)"),
     "maria_boundaries.csv": (
         "月の海・大洋 23件の中心座標と半径",
-        "USGS / IAU 地名辞典から抽出。教材のステップ2で「海」と「陸」を分けるのに使う（円近似）。",
+        "USGS / IAU 地名辞典から抽出。「海」と「陸」を大まかに分けるのに使えます（円近似）。",
         "パブリックドメイン", "USGS / IAU Gazetteer of Planetary Nomenclature"),
     "moon_geology_grid.csv": (
         "月全体の相対地質年代・海陸の区分（1度グリッド）",
         "USGS の月統合地質図（1:5,000,000）を1度グリッド（64,800点）に空間結合。相対年代（Pre-Nectarian〜Copernican、age_index 1〜5）と海／陸。"
-        "クレーターの数から推定した新旧の「答え合わせ」に使う。面積重みつきの海の割合は約16%（文献値と整合）。",
+        "クレーターの数から推定した新旧と見比べられます。面積重みつきの海の割合は約16%（文献値と整合）。",
         "パブリックドメイン（USGS）",
-        "Fortezzo, C. M. ほか (2020), Unified Geologic Map of the Moon, USGS SIM 3316"),
+        "Fortezzo, C. M., Spudis, P. D. & Harrel, S. L. (2020), Unified Geologic Map of the Moon 1:5,000,000（51st LPSC, #2760）. USGS"),
     "landing_sites.csv": (
         "実在の月着陸地点・Artemis III 候補地・参照地形（29件）",
         "Apollo・Luna・Surveyor・Chang'e・Chandrayaan-3 の着陸座標、Artemis III の候補領域の座標、Shackleton/Tycho/Copernicus など。"
@@ -111,25 +112,27 @@ CATALOG = {
     "diviner_nighttime.csv.gz": (
         "月面の夜の最低温度と、その緯度平均からのずれ（異常）",
         "Diviner の夜の最低温度（temp_min_K）と、緯度平均を引いた異常（temp_min_anomaly_K）。異常が正＝夜も冷めにくい＝岩が多い（熱物性の代理）。"
-        "発展ノートブック（クラスタリング）で「周りと違うふるまいの場所」を探すのに使う。",
+        "「周りと違うふるまいの場所」を探す手がかりになります。",
         "パブリックドメイン（NASA）",
         "UCLA Diviner チーム level-4 製品。背景: Williams, J.-P. ほか (2017), Icarus 283"),
     "isochron_reference.csv": (
-        "クレーター密度 → 絶対年代 の参照表（発展）",
+        "クレーター密度 → 絶対年代 の参照表",
         "各年代（0.5〜4.3 Ga）で、直径8km/20km 以上のクレーターが 100万km² あたり何個あるはずかを、"
-        "Neukum の生産関数＋月の編年関数（Neukum et al. 2001）から計算した表。教材側で計算した派生物。",
+        "Neukum の生産関数＋月の編年関数（Neukum et al. 2001）から計算した表。公開されている式から計算した派生物。",
         "参考文献ベースの計算値（式は Neukum et al. 2001）",
         "Neukum, G., Ivanov, B. A., Hartmann, W. K. (2001), Space Science Reviews 96"),
     "site_environment.csv": (
         "月全体の環境指標（1度グリッド。海陸・温度・地球の見えかた）",
         "月全体を同じ尺度で比べられるようにした全球グリッド。区分（海／陸）・相対年代・"
         "1日の温度の最大/最小/差・夜の最低温度・正午の太陽高度・地球の仰角（正＝表側、負＝裏側）。"
-        "既存の月データ（USGS 地質図・Diviner 温度）の結合と幾何計算だけで作った派生物（新規観測なし）。",
+        "既存の月データ（USGS 地質図・Diviner 温度）の結合と幾何計算だけで作った派生物（新規観測なし）。"
+        "注意：温度の列は緯度70度より極側では1日の変化の形が崩れます。傾斜は緯度85度以上が欠測です。"
+        "太陽高度と地球の仰角は地形を考えない近似です。",
         "パブリックドメイン（USGS / NASA 由来）＋幾何計算",
-        "moon_geology_grid.csv（USGS SIM 3316）＋ diviner_global/diviner_nighttime（UCLA Diviner）＋ 幾何計算。tools/build_site_environment.py"),
+        "moon_geology_grid.csv（USGS 統合地質図）＋ diviner_global/diviner_nighttime（UCLA Diviner）＋ 幾何計算。tools/build_site_environment.py"),
     "candidate_regions.csv": (
         "8つの地域の緯度経度の範囲",
-        "地域名と緯度経度の範囲（最小・最大）の表。site_environment から地域ごとに値を切り出すための手キュレーション表。",
+        "地域名と緯度経度の範囲（最小・最大）の表。site_environment から地域ごとに値を切り出すための手キュレーション表。経度180度をまたぐ地域は lon_max を180より大きい値で書いています（182 は −178 と同じ）。",
         "パブリックドメイン（USGS 座標）＋各ミッション文献",
         "USGS / IAU Gazetteer ＋ 各ミッション・構想（Artemis III / LCRT / Chang'e 4,6 ほか）"),
     "lunar_pits.csv": (
@@ -236,10 +239,15 @@ def stage_downloads(dl_dir: pathlib.Path) -> None:
     dl_dir.mkdir(parents=True)
     for name in DATA:
         if name == "candidate_regions.csv":
-            with open(dl_dir / name, "w", encoding="utf-8", newline="") as fo:
+            with open(dl_dir / name, "w", encoding="utf-8-sig", newline="") as fo:
                 csv.writer(fo).writerows(_public_regions())
             continue
-        shutil.copy2(ROOT / "data" / name, dl_dir / name)
+        data = (ROOT / "data" / name).read_bytes()
+        if not name.endswith(".gz") and not data.isascii():
+            # 日本語を含む CSV は、Excel で直接開いても化けないように BOM を付ける
+            # （配るコピーだけ。data/ の原本は変えない）
+            data = codecs.BOM_UTF8 + data.removeprefix(codecs.BOM_UTF8)
+        (dl_dir / name).write_bytes(data)
         if name.endswith(".gz"):
             with gzip.open(ROOT / "data" / name, "rb") as fi, \
                  open(dl_dir / name[:-3], "wb") as fo:

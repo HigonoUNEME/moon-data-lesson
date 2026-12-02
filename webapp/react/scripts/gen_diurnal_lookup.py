@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[3]
 SRC = ROOT / "data" / "diviner_global.csv.gz"
 OUT = ROOT / "webapp" / "react" / "src" / "data" / "diurnalLookup.generated.json"
 
-STEP = 3  # 度。他のホバー用ルックアップ（siteEnvironment）と揃える
+STEP = 1  # 度。site_environment と揃える（0.5度の4点を平均して1度セルにする）
 LT_COLS = [f"t_lt{h:02d}" for h in range(24)]
 
 

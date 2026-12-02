@@ -194,12 +194,12 @@ repo/
 
 1. 文部科学省, 高等学校学習指導要領（平成30年告示）解説 情報編 (2018)。
 2. 石田光宏, 高等学校「課題探究型授業」における天文分野の調査結果, 天文教育 34(2) (2022)。
-3. Robbins, S. J., *A New Global Database of Lunar Impact Craters >1–2 km*, JGR Planets, 123 (2018)。NASA PDS Annex / USGS Astrogeology。
+3. Robbins, S. J., *A New Global Database of Lunar Impact Craters >1–2 km*, JGR Planets, 124 (2019)。NASA PDS Annex / USGS Astrogeology。
 4. Wang, Y., Wu, B., Xue, H., Li, X. & Ma, J., *An improved global catalog of lunar impact craters (≥1 km) with 3D morphometric information and updates on global crater analysis*, JGR Planets, 126, e2020JE006728 (2021)。データ: Zenodo 10.5281/zenodo.4983248 (CC BY 4.0)。
 5. Yang, C., Zhao, H., Bruzzone, L. ほか, *Lunar impact crater identification and age estimation with Chang'E data by deep and transfer learning*, Nature Communications, 11, 6358 (2020)。データ: figshare 10.6084/m9.figshare.12768539 (CC BY 4.0)。
 6. Williams, J.-P. ほか, *The global surface temperatures of the Moon as measured by the Diviner Lunar Radiometer Experiment*, Icarus, 283, 300–325 (2017)。データ配布：UCLA Diviner チーム（瞬間温度マップ24枚を現地時間に位相合わせして利用）。
 7. Mazarico, E. ほか, *Illumination conditions of the lunar polar regions using LOLA topography*, Icarus, 211 (2011)。データ配布：LRO LOLA Team (NASA GSFC)。傾斜は LOLA GDR bidirectional slope (LDSM, 240m 基線, PDS)。
 8. NASA Scientific Visualization Studio, *CGI Moon Kit*（散布図の背景画像・海の輪郭、パブリックドメイン）。
-9. Fortezzo, C. M., Skinner, J. A., Hunter, M. A., *Unified Geologic Map of the Moon*, USGS Scientific Investigations Map 3316 (2020)。
+9. Fortezzo, C. M., Spudis, P. D., Harrel, S. L., *Release of the Digital Unified Global Geologic Map of the Moon at 1:5,000,000-Scale*, 51st LPSC, Abstract #2760 (2020)。
 10. Wagner, R. V. ほか, *Coordinates of anthropogenic features on the Moon*, Icarus, 283 (2017)／NASA Artemis III candidate regions (2024)。
 11. Neukum, G., Ivanov, B. A., Hartmann, W. K., *Cratering records in the inner solar system in relation to the lunar reference system*, Space Science Reviews, 96 (2001)。生産関数・編年関数の式のみ使用（`tools/build_isochron.py`）。

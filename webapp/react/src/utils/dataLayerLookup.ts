@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  *
  * 月球儀にカーソルを合わせたとき、いま重ねているデータ層の「その地点の値」を出すための
- * ルックアップ。静的な層（site_environment.csv 由来）は siteEnvironment.ts の3度グリッドを
+ * ルックアップ。静的な層（site_environment.csv 由来）は siteEnvironment.ts の1度グリッドを
  * そのまま使う。1日の温度アニメーションは utils/diurnalLookup.ts が別に担当する（データが大きく
  * 遅延読み込みのため）。
  */

@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[3]
 SRC = ROOT / "data" / "site_environment.csv"
 OUT = ROOT / "webapp" / "react" / "src" / "data" / "siteEnvironment.generated.json"
 
-STEP = 3  # 度。3度グリッド（60x120=7200セル）
+STEP = 1  # 度。1度グリッド（180x360=64,800セル。data/site_environment.csv と同じ間隔）
 
 
 def _num_or_none(x):

@@ -10,7 +10,7 @@ Python 3.12 ＋ numpy / pandas / geopandas、7-Zip 26.x。詳細な判断根拠�
 
 ---
 
-## craters_subset.csv ← Robbins Lunar Crater Database (2018)
+## craters_subset.csv ← Robbins Lunar Crater Database (2019)
 
 - **取得元**：NASA PDS / USGS Astrogeology（`tools/build_crater_catalogs.py --robbins`）
   `https://asc-astropedia.s3.us-west-2.amazonaws.com/Moon/Research/Craters/Ancillary/Catalog_Moon_Release_20180815_shapefile180.zip`
@@ -113,8 +113,7 @@ Python 3.12 ＋ numpy / pandas / geopandas、7-Zip 26.x。詳細な判断根拠�
 ## moon_geology_grid.csv ← USGS Unified Geologic Map of the Moon　― 2026-09-04 に凍結解除
 
 - **取得元**：`https://asc-astropedia.s3.us-west-2.amazonaws.com/Moon/Geology/Unified_Geologic_Map_of_the_Moon_GIS_v2.zip`
-  （約214MB。Fortezzo, C. M., Skinner, J. A., Jr., & Hunter, M. A. (2020), *Unified Geologic Map of
-  the Moon*, USGS Scientific Investigations Map 3316、1:5,000,000）。展開後
+  （約214MB。Fortezzo, C. M., Spudis, P. D., & Harrel, S. L. (2020), Release of the Digital Unified Global Geologic Map of the Moon at 1:5,000,000-Scale, 51st LPSC, Abstract #2760）。展開後
   `Lunar_GIS/Shapefiles/GeoUnits.shp`。パブリックドメイン（USGS 刊行物）。
 - **前処理**（`tools/build_geology_grid.py --shp GeoUnits.shp`）：CRS は Moon2000 正距円筒（メートル、
   球半径 1737400）。Earth と混ざるため pyproj 変換はせず、定義式 x=R·λ, y=R·φ でグリッド点を作る。

@@ -13,8 +13,8 @@ data/moon_geology_grid.csv （既定は1度、64,800点）を作る。
          gen_overlay_textures.py の age_index だけがこちらを読み、焼き上がった PNG だけを配布する）
 
 元データ（パブリックドメイン, USGS 刊行物）:
-  Fortezzo, C. M., Skinner, J. A., Jr., & Hunter, M. A. (2020),
-  Unified Geologic Map of the Moon, USGS Scientific Investigations Map 3316, 1:5,000,000.
+  Fortezzo, C. M., Spudis, P. D., & Harrel, S. L. (2020), 51st LPSC, Abstract #2760.
+  Unified Geologic Map of the Moon, 1:5,000,000.
   GIS 一式（約224MB）を USGS からダウンロードし、`GeoUnits` レイヤ（12,247 ポリゴン、
   月固有の正距円筒図法）の .shp を --shp で渡す。
   ダウンロード先: https://asc-astropedia.s3.us-west-2.amazonaws.com/Moon/Geology/Unified_Geologic_Map_of_the_Moon_GIS_v2.zip

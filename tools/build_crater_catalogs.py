@@ -5,7 +5,7 @@
     python tools/build_crater_catalogs.py --robbins <path> --wangwu <path> --deep <path> --write
 
 元データ:
-  craters_subset.csv  ← Robbins, S. J. (2018), JGR Planets 123（パブリックドメイン、NASA PDS / USGS）。
+  craters_subset.csv  ← Robbins, S. J. (2019), JGR Planets 124（パブリックドメイン、NASA PDS / USGS）。
      Catalog_Moon_Release_20180815_shapefile180.zip の .shp を --robbins に渡す。
      https://asc-astropedia.s3.us-west-2.amazonaws.com/Moon/Research/Craters/Ancillary/
      フィールド：DIAM_C_IM（円直径 km）, D_E_MA_IM/D_E_MI_IM（楕円長短径 km）,

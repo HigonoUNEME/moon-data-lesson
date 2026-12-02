@@ -5,7 +5,7 @@ import { LunarFeature, MoonViewerSettings } from '../types';
 import { createProceduralMoonTextures, latLongToVector3, vector3ToLatLong } from '../utils/lunarTexture';
 import { staticLayerValueAt } from '../utils/dataLayerLookup';
 import { loadDiurnalLookup, diurnalValueAt, diurnalCurveAt } from '../utils/diurnalLookup';
-import { nearestEnv, SiteEnv } from '../utils/siteEnvironment';
+import { nearestEnv, GRID_STEP, SiteEnv } from '../utils/siteEnvironment';
 import overlayLayers from '../data/overlayLayers.generated.json';
 import diurnalFramesMeta from '../data/diurnalFrames.generated.json';
 import {
@@ -103,7 +103,7 @@ const CATEGORY_EMOJI: Record<string, string> = {
 };
 
 /** ピンカードの「全指標の表」（W1）に出す行。key は DATA_LAYERS の key（名前・単位はそこから引く）、
- *  field は siteEnvironment（3°グリッドの最近傍セル）のどの列か。順は授業（指導案）で読む順。 */
+ *  field は siteEnvironment（1°グリッドの最近傍セル）のどの列か。順は授業（指導案）で読む順。 */
 const PIN_TABLE_ROWS: { key: string; field: keyof SiteEnv }[] = [
   { key: 'temp_amp_K', field: 'tempAmp' },
   { key: 'night_min_K', field: 'nightMin' },
@@ -114,7 +114,7 @@ const PIN_TABLE_ROWS: { key: string; field: keyof SiteEnv }[] = [
   { key: 'elev_m', field: 'elevM' }
 ];
 
-/** 表の1行ぶんの値の文字列。温度は℃（toCelsiusDisplay）、欠測（元データのないセル。傾斜では緯度±88.5° のセル）は「―（欠測）」。 */
+/** 表の1行ぶんの値の文字列。温度は℃（toCelsiusDisplay）、欠測（元データのないセル。傾斜では緯度の絶対値が85°以上のセル）は「―（欠測）」。 */
 function formatEnvValue(key: string, unit: string, v: number | null): string {
   if (v === null || !Number.isFinite(v)) return '―（欠測）';
   const disp = toCelsiusDisplay(key, unit, v);
@@ -127,14 +127,14 @@ function formatEnvValue(key: string, unit: string, v: number | null): string {
 // ピンカードの24時間の差が「1日の温度差」層の値とこれ以上ずれたら、注意書きを出す[K]
 const DIURNAL_MISMATCH_NOTE_K = 5;
 
-// 座標入力（W2）：値は3°グリッドのセル単位なので、入力値をセルの中心（…, -1.5, 1.5, 4.5, …）にそろえる。
-// 緯度のセル中心は -88.5〜88.5、経度は -178.5〜178.5（siteEnvironment.generated.json の step=3 と同じ）。
-const GRID_STEP_DEG = 3;
+// 座標入力（W2）：値は1°グリッドのセル単位なので、入力値をセルの中心（…, -0.5, 0.5, 1.5, …）にそろえる。
+// 緯度のセル中心は -89.5〜89.5、経度は -179.5〜179.5（siteEnvironment.generated.json の step=1 と同じ）。
+const GRID_STEP_DEG = GRID_STEP;
 const round1 = (x: number) => Math.round(x * 10) / 10;
 function snapToGridCenter(lat: number, lon: number): { lat: number; lon: number } {
   const half = GRID_STEP_DEG / 2;
   const latC = Math.min(90 - half, Math.max(-90 + half, Math.floor(lat / GRID_STEP_DEG) * GRID_STEP_DEG + half));
-  // 東経180°ちょうどは、西端（-180°）ではなく東端のセル（178.5°）に入れる（日付変更線のどちら側かをそろえる）
+  // 東経180°ちょうどは、西端（-180°）ではなく東端のセル（179.5°）に入れる（日付変更線のどちら側かをそろえる）
   const lonN = lon === 180 ? 180 - 1e-9 : ((lon + 180) % 360 + 360) % 360 - 180;
   const lonC = Math.floor(lonN / GRID_STEP_DEG) * GRID_STEP_DEG + half;
   return { lat: round1(latC), lon: round1(lonC) };
@@ -258,7 +258,7 @@ export const MoonViewer3D: React.FC<MoonViewer3DProps> = ({
   // 1日の温度アニメーション（24枚）。選んだときに一度だけ読み込む
   const diurnalTexturesRef = useRef<THREE.Texture[] | null>(null);
   const [diurnalLoading, setDiurnalLoading] = useState(false);
-  // 1日の温度アニメーションの「ホバー時の値」用ルックアップ（3度グリッド）。選んだときに一度だけ読み込む
+  // 1日の温度アニメーションの「ホバー時の値」用ルックアップ（1度グリッド）。選んだときに一度だけ読み込む
   const diurnalLookupRef = useRef<{ step: number; cols: string[]; cells: number[][] } | null>(null);
 
   // 選択地点へカメラを寄せるためのトゥイーン目標（azimuth / polar / distance）。null のとき何もしない
@@ -1038,7 +1038,7 @@ export const MoonViewer3D: React.FC<MoonViewer3DProps> = ({
     placePinAt(info.lat, info.lon);
   };
 
-  /** 座標入力（W2）：緯度・経度を読み、3°格子の中心にそろえてピンを立て、カメラをそこへ向ける。
+  /** 座標入力（W2）：緯度・経度を読み、1°格子の中心にそろえてピンを立て、カメラをそこへ向ける。
    *  空欄・数字でない・範囲外は、ピンを動かさずにメッセージを出す。 */
   const placePinByCoord = () => {
     if (coordLat.trim() === '' || coordLon.trim() === '') {
@@ -1068,7 +1068,7 @@ export const MoonViewer3D: React.FC<MoonViewer3DProps> = ({
       kind: 'ok',
       text: c.lat === lat && c.lon === lon
         ? `ピンを立てました（${c.lat}°, ${c.lon}°）。`
-        : `入力（${lat}°, ${lon}°）を3°格子の中心（${c.lat}°, ${c.lon}°）にそろえてピンを立てました。`
+        : `入力（${lat}°, ${lon}°）を1°格子の中心（${c.lat}°, ${c.lon}°）にそろえてピンを立てました。`
     });
   };
 
@@ -1085,7 +1085,7 @@ export const MoonViewer3D: React.FC<MoonViewer3DProps> = ({
     // 既知の地点の近くなら、従来どおりその地点として選択しカメラも寄せる。
     commitPin(info);
     // 座標欄とメッセージは直前の入力のまま残さず、いま立てたピンの値に合わせる（欄に値が入っていれば、
-    // そのまま「ピンを立てる」で3°格子の中心にそろえ直せる）
+    // そのまま「ピンを立てる」で1°格子の中心にそろえ直せる）
     setCoordLat(String(info.lat));
     setCoordLon(String(info.lon));
     setCoordMsg(null);
@@ -1123,7 +1123,7 @@ export const MoonViewer3D: React.FC<MoonViewer3DProps> = ({
   const legendSource = isDiurnal ? DIURNAL.source : currentLayer?.source ?? '';
   const legendGradient = isDiurnal ? DIURNAL.gradientCss : currentLayer?.gradientCss ?? '';
 
-  // ピンカード（W1）：ピンの地点の全指標。値は3°グリッドの最近傍セル（層の値・ホバーと同じ参照）。
+  // ピンカード（W1）：ピンの地点の全指標。値は1°グリッドの最近傍セル（層の値・ホバーと同じ参照）。
   // 層を切り替えても同じ表を出し続ける。
   const pinnedEnv = useMemo(
     () => (pinnedInfo ? nearestEnv(pinnedInfo.lat, pinnedInfo.lon) : null),
@@ -1234,7 +1234,7 @@ export const MoonViewer3D: React.FC<MoonViewer3DProps> = ({
 
       {/* 座標を入力してピンを立てる（W2）＋地点名ヒントの切り替え（W3）。上部中央に1行で置く
           （左の凡例・左下の展開図・右のピンカード・右下のボタンと重ならないように）。
-          入力値は3°格子の中心にそろえ、ピン・展開図・カードが同じ地点を指すようにする。 */}
+          入力値は1°格子の中心にそろえ、ピン・展開図・カードが同じ地点を指すようにする。 */}
       <div className="absolute top-16 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 pointer-events-none max-w-[calc(100%-32px)]">
         <div
           id="coord-pin-card"
@@ -1267,7 +1267,7 @@ export const MoonViewer3D: React.FC<MoonViewer3DProps> = ({
             <button
               id="btn-place-pin"
               type="submit"
-              title="入力した緯度・経度（3°格子の中心にそろえます）にピンを立て、そこへ月を向ける"
+              title="入力した緯度・経度（1°格子の中心にそろえます）にピンを立て、そこへ月を向ける"
               className="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-200 border border-amber-500/40 hover:bg-amber-500/30 text-[11px] font-semibold"
             >
               ピンを立てる
@@ -1387,7 +1387,7 @@ export const MoonViewer3D: React.FC<MoonViewer3DProps> = ({
                 </tbody>
               </table>
               <div className="text-[10px] text-slate-500 leading-snug mt-0.5">
-                3°格子の最近傍セル（{pinnedEnv.lat}°, {pinnedEnv.lon}°）の値
+                1°格子の最近傍セル（{pinnedEnv.lat}°, {pinnedEnv.lon}°）の値
               </div>
             </div>
           )}
