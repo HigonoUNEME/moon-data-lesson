@@ -89,7 +89,7 @@ CATALOG = {
         "UCLA Diviner チーム level-4 製品。背景: Williams, J.-P. ほか (2017), Icarus 283, 300–325"),
     "lola_polar_illumination.csv": (
         "月の南極・北極の日照率・永久影率・傾斜",
-        "LOLA 標高データから、日照条件（horizon 法, Mazarico 2011）と傾斜（GDR 240m 基線, LDSM）を約1kmブロックで整理。南北緯82.96〜90度。"
+        "LOLA チームが公開している日照率と永久影の地図（LOLA の地形から Mazarico ほか (2011) の手法で計算されたもの）と、傾斜の地図（GDR 240m 基線, LDSM）を、約1 km の間隔に平均して整理。南北緯82.96〜90度。"
         "日照率・傾斜とも絶対値は他文献と単純比較せず、「明るい／暗い」「平ら／急」の順序を使うこと。極点0.7度以内の傾斜は欠測。",
         "パブリックドメイン（NASA）",
         "LRO LOLA Team (NASA GSFC / MIT)。日照: Mazarico ほか (2011), Icarus 211。傾斜: LOLA GDR LDSM (PDS)"),
@@ -210,7 +210,9 @@ def write_data_catalog(content: pathlib.Path) -> None:
         dl = f'<a class="dl" href="./data/{fname}" download>{fname}（{_fmt_bytes(size)}）</a>'
         if gz:
             plain = fname[:-3]  # .gz を外した名前（assemble が content に展開して置く）
-            dl = (f'<a class="dl" href="./data/{plain}" download>{plain}（展開版・約42 MB）</a>'
+            with gzip.open(srcfile, "rb") as fz:
+                plain_size = sum(len(b) for b in iter(lambda: fz.read(1 << 20), b""))
+            dl = (f'<a class="dl" href="./data/{plain}" download>{plain}（展開版・{_fmt_bytes(plain_size)}）</a>'
                   f'<a class="dl alt" href="./data/{fname}" download>{fname}（{_fmt_bytes(size)}・gzip圧縮）</a>')
 
         sections.append(f"""
