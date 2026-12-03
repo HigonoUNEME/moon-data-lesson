@@ -15,7 +15,6 @@ webapp/react/node_modules/
 webapp/react/dist/
 
 # course: 前処理済み中間データ（build_course_data.py が data/ から作る）。
-# 配布物 course_moonbase.xlsx はコミットする
 course/data/
 
 # docs: build_mare_outline.py がダウンロードする LROC モザイクのキャッシュ
@@ -36,3 +35,8 @@ docs/lesson_plan_3koma_draft.md
 # 出典と合わない値があるため公開を停止した表（2026-12-03）。照合と訂正が済むまで追跡しない
 data/landing_sites.csv
 data/lunar_pits.csv
+
+# 出典と合わない着陸地点の表を含む Excel ブックと、事実と合わない旧検証記録（2026-12-03 に公開を停止）
+course/course_moonbase.xlsx
+course/student/course_moonbase_student.xlsx
+docs/explorer_data_verification.md

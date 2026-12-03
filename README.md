@@ -63,7 +63,7 @@ repo/
 ├── course/                            層2a の Excel ブックとその前処理
 │   ├── build_course_data.py           data/ の CSV → 授業サイズの前処理 CSV
 │   ├── build_course_xlsx.py           course_moonbase.xlsx（18シート）を組み立てる
-│   └── course_moonbase.xlsx           層2a：表計算版（生徒はコードを書かない）
+│   └── check_course_xlsx.py           Excel ブックの検査（ブック本体は公開を停止中）
 ├── notebooks/
 │   ├── moonkit.py                     層1：解析ヘルパー（機械学習なし。region_type/earth_elevation 等）
 │   ├── moonkit_ml.py                  任意ステップ6：モデル比較（scikit-learn）
@@ -79,7 +79,6 @@ repo/
 │   ├── requirements_v1.6.md           要件定義（模擬授業前の弱点対処）
 │   ├── requirements_v1.7.md           要件定義（Web アプリ化）
 │   ├── requirements_v1.8.md           要件定義（3D入口ページ）
-│   ├── explorer_data_verification.md  3D入口ページ38地点データの検証記録
 │   ├── requirements_v1.2〜1.4.md       履歴
 │   ├── requirements_v2.1.md           データ検証の技術記録
 │   ├── requirements_v3.1.md           次の開発課題（プチ探究の完成・クラスタリング 等）
@@ -185,8 +184,10 @@ repo/
   「教材用に前処理・抽出した」旨を明記すること。ほかは NASA / USGS / JPL 由来で実質
   パブリックドメイン（学術慣行として出典明記を推奨）。取得元と前処理は `data/LICENSES.md`
   ／`data/SOURCES.md` を参照。
-- 3D入口ページが表示する約38の「代表地点」は観測データとは別の紹介用の概略データ
-  （検証記録：`docs/explorer_data_verification.md`）。分析には `/data.html` の CSV を使う。
+- 3D入口ページの地点名ヒントは、33地点の名前と座標だけを持つ。座標の出典は
+  `webapp/react/src/data/lunarData.ts` に記す。分析には `/data.html` の CSV を使う。
+- Excel ブック（`course_moonbase.xlsx` と学習者版）は、出典と合わない着陸地点の表を含むため、
+  2026-12-03 に公開を停止した。
 
 ---
 

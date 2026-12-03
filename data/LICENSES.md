@@ -59,5 +59,5 @@ CC BY 4.0 のデータ（`craters_3d.csv`・`deepcraters.csv`）を使った成�
 ライセンスを明記してください。パブリックドメインのデータ（NASA・USGS・JPL 由来）も、学術上の慣行として
 出典の明記を推奨します。取得元 URL と前処理・検証の詳細は [SOURCES.md](SOURCES.md) を参照。
 
-3D入口ページ（`webapp/react/`）が表示する約38の「代表地点」は、上記の観測データとは別の、
-有名地点を紹介するための概略データです（`docs/explorer_data_verification.md` に検証記録）。
+3D入口ページ（`webapp/react/`）の地点名ヒントは、33地点の名前と座標だけを持ちます。
+座標の出典は `webapp/react/src/data/lunarData.ts` に記しています。

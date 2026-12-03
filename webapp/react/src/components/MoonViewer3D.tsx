@@ -98,8 +98,7 @@ const CATEGORY_EMOJI: Record<string, string> = {
   missions: '🚀 着陸・探査機ミッション',
   craters: '🌕 衝突クレーター',
   maria: '🌊 月の海・大盆地',
-  moonquakes: '⚡ 月震・観測イベント',
-  resources: '💧 極域資源・水氷候補'
+  moonquakes: '⚡ 月震・衝突の観測'
 };
 
 /** ピンカードの「全指標の表」（W1）に出す行。key は DATA_LAYERS の key（名前・単位はそこから引く）、

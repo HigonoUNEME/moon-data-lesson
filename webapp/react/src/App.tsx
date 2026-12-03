@@ -3,8 +3,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useMemo, useCallback } from 'react';
-import { LUNAR_DATASETS } from './data/lunarData';
+import React, { useState, useCallback } from 'react';
+import { LUNAR_SITES } from './data/lunarData';
 import { LunarFeature, MoonViewerSettings } from './types';
 import { MoonViewer3D } from './components/MoonViewer3D';
 import { Header } from './components/Header';
@@ -13,8 +13,6 @@ import { CheckCircle2 } from 'lucide-react';
 export default function App() {
   // 公開最小版：右パネル（データセット選択・CSVダウンロード）は「データ一覧」ページ
   // （./data.html）に譲り、3D月球儀だけを画面いっぱいに出す。
-  // activeDatasetId はクリックした地点のカテゴリ追従にだけ使う（表示自体はもうしない）。
-  const [activeDatasetId, setActiveDatasetId] = useState<string>('landing-sites');
   // 既定では何も選択しない（勝手にアポロ11号が「選択中」になっているのは不要という指摘への対応）。
   // ユーザーが月をクリックして選ぶまで null のまま。
   const [selectedFeature, setSelectedFeature] = useState<LunarFeature | null>(null);
@@ -45,33 +43,6 @@ export default function App() {
     setTimeout(() => setToast(null), 3600);
   }, []);
 
-  const activeDataset = useMemo(
-    () => LUNAR_DATASETS.find(d => d.id === activeDatasetId) || LUNAR_DATASETS[0],
-    [activeDatasetId]
-  );
-
-  // 3D月球儀は常設ピンを出さず、カーソルを合わせたときの名前判定・クリック選択のためだけに
-  // 全データセットの地点を渡す（どのパネルを開いていても、近くの地点名が出るようにする）。
-  const allFeatures = useMemo(() => {
-    const seen = new Set<string>();
-    const out: LunarFeature[] = [];
-    for (const ds of LUNAR_DATASETS) {
-      for (const f of ds.data) {
-        if (!seen.has(f.id)) {
-          seen.add(f.id);
-          out.push(f);
-        }
-      }
-    }
-    return out;
-  }, []);
-
-  const handleSelectFeature = useCallback((feature: LunarFeature) => {
-    setSelectedFeature(feature);
-    const parent = LUNAR_DATASETS.find(d => d.data.some(x => x.id === feature.id));
-    if (parent && parent.id !== activeDatasetId) setActiveDatasetId(parent.id);
-  }, [activeDatasetId]);
-
   return (
     <div className="h-screen flex flex-col bg-slate-950 text-slate-100 font-sans overflow-hidden selection:bg-cyan-500/30">
       {toast && (
@@ -90,9 +61,9 @@ export default function App() {
           「データ一覧」ページ（Headerからリンク）に譲る。 */}
       <div className="flex-1 relative overflow-hidden">
         <MoonViewer3D
-          features={allFeatures}
+          features={LUNAR_SITES}
           selectedFeature={selectedFeature}
-          onSelectFeature={handleSelectFeature}
+          onSelectFeature={setSelectedFeature}
           settings={settings}
           onUpdateSettings={handleUpdateSettings}
           fill

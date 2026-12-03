@@ -20,7 +20,7 @@
 | `assemble.py` | `notebooks/`＋`data/`＋`assets/` から JupyterLite 用 `content/` を組み立て（各 `.ipynb` の先頭に `bootstrap_template.py` のセルを足し、カーネル名を `python` にする）、データ一覧 `data.html` を実データから生成し、DL 用 `_dl/` に CSV を用意する |
 | `bootstrap_template.py` | ブラウザ版で最初に走るセル。`sys.platform == "emscripten"` のときだけ ipywidgets を入れ、`data/`・`assets/` を fetch する |
 | `data.template.html` | データ一覧ページの枠（`<!--SECTIONS-->` に `assemble.py` が流し込む） |
-| `react/` | 3D入口ページ。`base:'./'` でビルドしてサブパス配信に対応。約38の「代表地点」データは `react/src/data/lunarData.ts`（検証記録は `docs/explorer_data_verification.md`） |
+| `react/` | 3D入口ページ。`base:'./'` でビルドしてサブパス配信に対応。地点名ヒントの33地点（名前と座標だけ。出典は各行に記載）は `react/src/data/lunarData.ts` |
 | `content/`, `_output/`, `_dl/` | 生成物（gitignore 済み）。`react/node_modules`・`react/dist` も同様。`react/package-lock.json` はコミットする |
 
 含めるデータは `assemble.py` の `DATA` で指定（凍結・未使用の3つは含めない）。

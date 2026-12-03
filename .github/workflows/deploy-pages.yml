@@ -22,7 +22,6 @@ on:
       - "docs/petit_inquiry_mentor_notes.md"
       - "docs/teacher_guide_course.md"
       - "docs/worksheet_course.pdf"
-      - "course/course_moonbase.xlsx"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
