@@ -21,10 +21,15 @@ data/lola_polar_illumination.csv の日照 2 列
 処理:
   1. 60m/pix の 16bit ラスタを 18x18 画素（約1.08km）でブロック平均
   2. ブロック中心の極ステレオ座標を緯度経度に逆変換（南: φ=2·atan(ρ/2R)-π/2）
-  3. |緯度| >= 82.96 の点だけ残し、南北を結合。約 157,922 点。
+  3. 全ブロック（片極 281×281、緯度は約82.96度以上）を残し、南北を結合。157,922 点。
 
-注意: 日照率の絶対値は文献と乖離する（新しい高解像度 DTM 解析との手法差）。
-  Shackleton・Shoemaker で illumination≈0 を再現できることは確認済み。順序のみ信頼。
+訂正（2026-12-03）: それまでの配布 CSV は、北極の日照率と永久影率を南極用の経度の式
+  atan2(x, y) で配置していた（正しくは atan2(x, -y)。経度が 180 − 経度 になる誤り）。
+  元の IMG との全点照合と、クレーター位置との比較で確認して訂正した。
+  傾斜 slope_deg は build_slope.py が北極の正しい式で読んでいたので変えていない。
+
+注意: 値は約1 km の平均である。元の 60 m 画素の最大値（南 88.4 %、北 89.7 %）は、
+  平均すると約 50 % になる。地点の最大値を調べる用途には使わない。
 """
 import argparse
 import pathlib
@@ -42,7 +47,7 @@ OUT = ROOT / "data" / "lola_polar_illumination.csv"
 BASE = "http://imbrium.mit.edu/EXTRAS/ILLUMINATION/IMG/"
 R = 1737400.0            # m
 BLOCK = 18               # 60 m -> ~1.08 km
-LAT_MIN = 82.96
+LAT_MIN = 82.95           # 画像の四隅のブロック中心は緯度 82.957 度
 
 
 def _fetch(url, dest):
@@ -106,8 +111,20 @@ def _pole(prefix, south):
     return pd.DataFrame({
         "lat": lat[keep].round(4), "lon": (((lon[keep] + 180) % 360) - 180).round(4),
         "average_illumination_percent": illum[keep].round(2),
-        "permanent_shadow_fraction": shadow[keep].round(3),
+        "permanent_shadow_fraction": shadow[keep].round(4),
     })
+
+
+def _block_key(df):
+    """(lat, lon) から (南北, ブロック行, ブロック列) を求める。行の対応づけに使う。"""
+    north = df.lat.to_numpy() > 0
+    rho = 2 * R * np.tan(np.radians(90 - np.abs(df.lat.to_numpy())) / 2)
+    lon = np.radians(df.lon.to_numpy())
+    x = rho * np.sin(lon)
+    y = np.where(north, -1.0, 1.0) * rho * np.cos(lon)
+    col = np.rint((2528.5 + x / 60.0 - (BLOCK - 1) / 2) / BLOCK).astype(int)
+    row = np.rint((2528.5 - y / 60.0 - (BLOCK - 1) / 2) / BLOCK).astype(int)
+    return pd.MultiIndex.from_arrays([north, row, col])
 
 
 def main():
@@ -125,8 +142,13 @@ def main():
     if args.write:
         if OUT.exists():
             old = pd.read_csv(OUT)
-            if "slope_deg" in old.columns and len(old) == len(df):
-                df["slope_deg"] = old["slope_deg"].to_numpy()   # slope 列を温存
+            new = df.set_axis(_block_key(df))
+            key = _block_key(old)
+            if key.is_unique and len(old) == len(df) and key.isin(new.index).all():
+                # 既存ファイルの行の順と座標を保ち、日照の 2 列だけを入れ替える（slope 列を温存）
+                for col in ("average_illumination_percent", "permanent_shadow_fraction"):
+                    old[col] = new.loc[key, col].to_numpy()
+                df = old
         df.to_csv(OUT, index=False)
         print(f"wrote {OUT}  ※slope_deg が無ければ tools/build_slope.py --write で付け直す")
 

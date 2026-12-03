@@ -15,7 +15,7 @@ Zenodo の RAR、UCLA の xyz、USGS のシェープファイル等）から `da
 | `check_consistency.py` | （検査のみ） | 層をまたぐ不整合の検出（要件 v3.3 I7）。`--execute` で全ノートブックの nbconvert も。CI 前段・編集後に流す |
 | `build_template.py` | （ひな形） | 新しいデータを足すときにコピーする骨格。`docs/customize_guide.md` 参照 |
 | `build_geology_grid.py` | `moon_geology_grid.csv` | ✅ **committed 版と区分・相対年代が完全一致**（海 15.7%）。USGS 統合地質図 GIS zip（約214MB）の `GeoUnits.shp` を `--shp` で。geopandas 必要 |
-| `build_lola_illum.py` | `lola_polar_illumination.csv` の日照 2 列 | ✅ **committed 版と日照率・永久影率が 100% 一致**（差の中央値 0）。IMG 4 枚（各51MB）を自動DL。傾斜 `slope_deg` は別工程（`build_slope.py`） |
+| `build_lola_illum.py` | `lola_polar_illumination.csv` の日照 2 列 | ✅ 2026-12-03 に配布版の北極の経度の誤りを訂正し、全 157,922 点が一致することを確認。IMG 4 枚（各51MB）を自動DL。傾斜 `slope_deg` は別工程（`build_slope.py`） |
 | `build_crater_catalogs.py` | `craters_subset.csv` / `craters_3d.csv` / `deepcraters.csv` | ✅ **3つとも committed 版と一致**（Robbins は .shp のポイント座標＝円フィット中心を使う。件数 36,377 / 24,982 / 18,996）。生カタログを `--robbins`（Catalog_Moon_Release…zip の .shp）/ `--wangwu`（RAR 展開後の .txt）/ `--deep`（figshare CSV、committed とバイト一致）で渡す |
 
 `landing_sites.csv` と `lunar_pits.csv` は、2026-12-03 に、出典と合わない値が見つかったため公開を停止した。
@@ -45,5 +45,5 @@ pip install geopandas             # build_geology_grid.py
 | build_diviner_curve.py | 全259,200点で 0.1 K 以内・平均 0.005 K |
 | build_diviner_nighttime.py | Tycho +10.7 K・静かの海 ~0（文献照合） |
 | build_geology_grid.py | 区分・相対年代が 100% 一致 |
-| build_lola_illum.py | 日照率・永久影率が 100% 一致（差の中央値 0） |
+| build_lola_illum.py | 日照率・永久影率が全点一致（2026-12-03、北極の経度を訂正後） |
 | build_crater_catalogs.py | 3カタログとも件数・属性が一致（位置は float 精度） |
