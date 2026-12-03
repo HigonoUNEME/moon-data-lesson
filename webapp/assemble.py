@@ -47,6 +47,11 @@ DATA = [
     "isochron_reference.csv", "site_environment.csv", "candidate_regions.csv",
     "lunar_pits.csv",
 ]
+# 出典と合わない値が見つかったため、公開を止めている表（2026-12-03）。
+# lunar_pits は位置・寸法、landing_sites は座標の一部に誤りや出典のない値がある。
+# 一次情報との照合と訂正が済むまで、ここから外さない。
+WITHHELD = {"landing_sites.csv", "lunar_pits.csv"}
+DATA = [d for d in DATA if d not in WITHHELD]
 ASSETS = ["NotoSansJP-Regular.ttf", "lroc_color_2k.jpg"]
 DOCS = [
     "petit_inquiry_brief.md", "petit_inquiry_helpersheet.pdf",
@@ -142,6 +147,9 @@ CATALOG = {
         "座標は文献値（LROC 由来。実質パブリックドメイン）",
         "Wagner, R. V. & Robinson, M. S. (2014), Icarus 237 ／ Robinson, M. S. ほか (2012), Planet. Space Sci. 69 ／ Lunar Pit Atlas (LROC/ASU)"),
 }
+
+
+CATALOG = {k: v for k, v in CATALOG.items() if k not in WITHHELD}
 
 
 def bootstrap_source() -> str:
