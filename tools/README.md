@@ -18,7 +18,9 @@ Zenodo の RAR、UCLA の xyz、USGS のシェープファイル等）から `da
 | `build_lola_illum.py` | `lola_polar_illumination.csv` の日照 2 列 | ✅ **committed 版と日照率・永久影率が 100% 一致**（差の中央値 0）。IMG 4 枚（各51MB）を自動DL。傾斜 `slope_deg` は別工程（`build_slope.py`） |
 | `build_crater_catalogs.py` | `craters_subset.csv` / `craters_3d.csv` / `deepcraters.csv` | ✅ **3つとも committed 版と一致**（Robbins は .shp のポイント座標＝円フィット中心を使う。件数 36,377 / 24,982 / 18,996）。生カタログを `--robbins`（Catalog_Moon_Release…zip の .shp）/ `--wangwu`（RAR 展開後の .txt）/ `--deep`（figshare CSV、committed とバイト一致）で渡す |
 
-`data/landing_sites.csv`・`data/maria_boundaries.csv`・`data/candidate_regions.csv`・`data/lunar_pits.csv`
+`landing_sites.csv` と `lunar_pits.csv` は、2026-12-03 に、出典と合わない値が見つかったため公開を停止した。
+
+`data/maria_boundaries.csv`・`data/candidate_regions.csv`
 は手キュレーション（公表座標・文献値の書き写し）で、専用スクリプトはありません。出典は SOURCES.md を参照。
 
 生データのキャッシュは `tools/_cache/`（gitignore）に置かれます。成果物の `data/*.csv` はコミットします。

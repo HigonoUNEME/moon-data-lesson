@@ -43,13 +43,12 @@ PYFILES = ["moonkit.py", "moonkit_ml.py"]
 DATA = [
     "craters_subset.csv", "craters_3d.csv", "deepcraters.csv",
     "diviner_global.csv.gz", "lola_polar_illumination.csv", "maria_boundaries.csv",
-    "moon_geology_grid.csv", "landing_sites.csv", "diviner_nighttime.csv.gz",
+    "moon_geology_grid.csv", "diviner_nighttime.csv.gz",
     "isochron_reference.csv", "site_environment.csv", "candidate_regions.csv",
-    "lunar_pits.csv",
 ]
 # 出典と合わない値が見つかったため、公開を止めている表（2026-12-03）。
 # lunar_pits は位置・寸法、landing_sites は座標の一部に誤りや出典のない値がある。
-# 一次情報との照合と訂正が済むまで、ここから外さない。
+# 一次情報との照合と訂正が済むまで、DATA に戻さない。
 WITHHELD = {"landing_sites.csv", "lunar_pits.csv"}
 DATA = [d for d in DATA if d not in WITHHELD]
 ASSETS = ["NotoSansJP-Regular.ttf", "lroc_color_2k.jpg"]

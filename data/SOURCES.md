@@ -164,17 +164,9 @@ Python 3.12 ＋ numpy / pandas / geopandas、7-Zip 26.x。詳細な判断根拠�
   （文献：Hiesinger らの雨の海の玄武岩 3.3–3.6 Ga と整合）。`notebooks/explore_advanced.ipynb §B`。
 - **ライセンス**：参考文献に基づく計算値。式の出典（Neukum et al. 2001）を明記すること。
 
-## landing_sites.csv ← 手キュレーション（2026-09-04 追加）
+## landing_sites.csv（公開停止）
 
-- **内容**：29 行。`name, kind, lat, lon, terrain, year, note`。
-  Apollo 11–17（有人）、Luna 16/17/20/21/24、Surveyor 1/3/5/6/7、Chang'e 3/4/5/6、Chandrayaan-3、
-  Artemis III 南極候補地 4 件、参照地形（Shackleton・Copernicus・Tycho・Tsiolkovskiy）。
-- **座標の出典**：Wagner, R. V. ほか (2017), *Coordinates of anthropogenic features on the Moon*, Icarus 283
-  （Apollo/Luna/Surveyor）／各ミッションの公表値（Chang'e 4–6, Chandrayaan-3）／
-  NASA Artemis III candidate regions（2024）／USGS 地名辞典（参照地形）。すべてパブリックドメイン。
-- **検証**：29 件中 25 件で `terrain` 列（海／陸）が USGS 地質図の分類と一致。不一致 4 件はいずれも
-  「高地の盆地の中の玄武岩の床」（Chang'e 4/6）または海岸線上（Copernicus）で、注記を調整済み。
-- **用途**：グリッドの分析結果を「実在の場所」に結びつける（例：選んだ南極最適地と Artemis 候補地の比較）。
+2026-12-03 に、出典と合わない値が見つかったため公開を停止した。
 
 ## site_environment.csv ← 既存データの結合＋幾何計算（2026-09-07 追加・要件 v3.2 R1）
 
@@ -219,13 +211,7 @@ Python 3.12 ＋ numpy / pandas / geopandas、7-Zip 26.x。詳細な判断根拠�
   Chang'e 4,6 ほか）に基づく手キュレーション。`moonkit.region_type(df, name)` で切り出す。
 - **用途**：`site_environment` を地域タイプ単位で切り出し、目的別に `site_score` する（course ステップ4）。
 
-## lunar_pits.csv ← 文献値の手キュレーション（2026-09-07 追加・要件 v3.2 R4）
+## lunar_pits.csv（公開停止）
 
-- **内容**：7 行。`name, lat, lon, host_terrain, opening_m, depth_m, note`。
-  Marius Hills Pit・Mare Tranquillitatis Pit・Mare Ingenii Pit（裏側）・Lacus Mortis Pit ほか。
-- **出典**：Wagner, R. V. & Robinson, M. S. (2014), *Distribution, formation mechanisms, and
-  significance of lunar pits*, Icarus 237, 52–63 ／ Robinson, M. S. ほか (2012), Planet. Space Sci. 69 ／
-  Lunar Pit Atlas (LROC/ASU)。**座標・寸法は論文の公表値を数件手入力**（全アトラスの再配布はしない）。
-  座標そのものは事実なので二次配布の問題はない。
-- **用途**：「放射線・微隕石・熱を遮蔽できる長期滞在拠点」というミッションを成立させる
-  （地下空洞に通じる可能性のある地点）。
+2026-12-03 に、出典と合わない値が見つかったため公開を停止した。
+

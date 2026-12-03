@@ -191,7 +191,11 @@ def env_grid(step_deg: float = 3.0) -> None:
 def landing_sites_course() -> None:
     """実在の着陸地点に、その場所の温度・地質・（南極なら）傾斜を付ける。
     抽象的なグリッドの分析を『実際の場所』につなげる。"""
-    ls = mk.load("着陸地点")
+    try:
+        ls = mk.load("着陸地点")
+    except FileNotFoundError as e:  # 公開を停止した表。手元に無ければ飛ばす
+        print(f"  skip landing_sites: {e}")
+        return
     temp, geo = mk.load("温度"), mk.load("地質")
     lola = mk.load("極域日照")
     rows = []

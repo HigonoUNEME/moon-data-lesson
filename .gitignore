@@ -32,3 +32,7 @@ webapp/react/scripts/_cache/
 
 # 内部の節（学校が特定されうる記述）を含む指導案の原本。公開するのは現場教員版の docs/lesson_plan_3koma.md／.pdf
 docs/lesson_plan_3koma_draft.md
+
+# 出典と合わない値があるため公開を停止した表（2026-12-03）。照合と訂正が済むまで追跡しない
+data/landing_sites.csv
+data/lunar_pits.csv

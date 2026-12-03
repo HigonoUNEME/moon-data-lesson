@@ -56,8 +56,6 @@ data/SOURCES.md を参照）
   moon_geology_grid.csv       パブリックドメイン (USGS。Fortezzo ほか 2020,
                               Unified Geologic Map of the Moon, 51st LPSC #2760)。
                               改変: ポリゴンを1度グリッド64,800点に空間結合
-  landing_sites.csv           パブリックドメイン (NASA/USGS 座標。Wagner ほか 2017
-                              ほか)。手キュレーションの一覧表 (29件)
   maria_boundaries.csv        パブリックドメイン (USGS / IAU Gazetteer)
   site_environment.csv        パブリックドメイン (USGS / NASA 由来) + 幾何計算。
                               moon_geology_grid + diviner_global/nighttime を1度グリッドで
@@ -65,8 +63,9 @@ data/SOURCES.md を参照）
                               tools/build_site_environment.py で生成
   candidate_regions.csv       パブリックドメイン (USGS/IAU 座標 + 各ミッション文献)。
                               候補地域8件の緯度経度の箱・理由・弱点 (手キュレーション)
-  lunar_pits.csv              座標は文献値 (LROC 由来。Wagner & Robinson 2014,
-                              Icarus 237 ほか)。縦孔7件を手入力
+
+  landing_sites.csv と lunar_pits.csv は、
+  2026-12-03 に、出典と合わない値が見つかったため公開を停止した。
 
 CC BY 4.0 の2ファイルを使う成果物では著者・出典・ライセンスを明記してください。
 パブリックドメインのデータも学術慣行として出典明記を推奨します。

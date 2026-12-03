@@ -135,13 +135,13 @@ repo/
 | `'温度'` | 地点ごとの現地時間0〜23時の温度カーブ。259,200地点（全球0.5度） | LRO Diviner, UCLA [6] |
 | `'極域日照'` | 平均日照率・永久影率・**傾斜 slope_deg**。157,922地点（南北緯82.96〜90度。**極域専用**） | LOLA（日照 [7]／傾斜 GDR） |
 | `'地質'` | 相対地質年代・海陸区分（age_index 1〜5、区分 海/陸）。1度グリッド64,800点 | USGS 統合地質図 [9] |
-| `'着陸地点'` | 実在の着陸地点・Artemis III 候補地・参照地形。29件 | Wagner ほか 2017 [10] ほか |
 | `'夜の温度'` | 夜の最低温度と、その緯度平均からのずれ（異常＝岩の多さの代理）。259,200地点 | LRO Diviner, UCLA [6] |
 | `'アイソクロン'` | クレーター密度→絶対年代の参照表（Neukum PF＋編年関数）。発展編で使う | Neukum ほか 2001 [11] |
 | `'環境'` | 月全体1度グリッドの環境指標（海陸・1日の温度差・夜の底・太陽高度・**地球の仰角**・**全球傾斜 slope_deg**）。64,800点。**南極以外も同じ土俵で基地候補として評価できる** | 地質図＋Diviner の結合＋幾何計算（`tools/build_site_environment.py`）＋ LOLA LDEM_16 の傾斜（`tools/build_global_slope.py`） |
 | `'地域'` | 候補地域タイプ8件（赤道の海・裏側・南極・溶岩チューブ…）と緯度経度の箱。`region_type(df, 名前)` で切り出す | USGS/IAU 座標＋各ミッション文献 |
-| `'縦孔'` | 溶岩チューブの天窓7件（放射線・熱の遮蔽＝長期滞在拠点の候補） | Wagner & Robinson 2014 ほか |
 | （`maria_boundaries.csv`） | 23の海・大洋の中心座標と半径。**ステップ2の `near_maria` 円近似にのみ使用**（`load()` の選択肢には出さない） | USGS 地名辞典 |
+
+`'着陸地点'` と `'縦孔'` の2表は、2026-12-03 に、出典と合わない値が見つかったため公開を停止した。
 
 取得元 URL・前処理・文献照合は [`data/SOURCES.md`](data/SOURCES.md)・[`docs/detailed_design_v3.md`](docs/detailed_design_v3.md)。
 再現スクリプトは [`tools/`](tools/)（`build_slope.py`・`build_diviner_curve.py` は committed CSV を再生成できることを確認済み）。

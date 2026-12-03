@@ -16,8 +16,9 @@
 | `isochron_reference.csv` | 計算値（式の出典を明記） | Neukum, G., Ivanov, B. A., & Hartmann, W. K. (2001), *Cratering records in the inner solar system…*, Space Science Reviews 96, 55–86。生産関数＋編年関数から教材側で計算（`tools/build_isochron.py`）。ダウンロードは無い |
 | `lola_polar_illumination.csv` | パブリックドメイン（NASA ミッションデータ ＝ 既定 CC0） | LRO LOLA チーム（NASA GSFC / MIT）。日照率：Mazarico, E. ほか (2011), *Illumination conditions of the lunar polar regions using LOLA topography*, Icarus 211, 1066–1081（`imbrium.mit.edu`）。傾斜 `slope_deg`：LOLA GDR bidirectional slope（LDSM, 240 m 基線, PDS Geosciences Node） |
 | `moon_geology_grid.csv` | パブリックドメイン（USGS 刊行物） | Fortezzo, C. M., Spudis, P. D., & Harrel, S. L. (2020), Release of the Digital Unified Global Geologic Map of the Moon at 1:5,000,000-Scale, 51st LPSC, Abstract #2760 |
-| `landing_sites.csv` | パブリックドメイン（NASA / USGS 座標） | Wagner, R. V. ほか (2017), *Coordinates of anthropogenic features on the Moon*, Icarus 283（Apollo/Luna/Surveyor）／各ミッション公表値（Chang'e 4–6, Chandrayaan-3）／NASA Artemis III candidate regions (2024)／USGS Gazetteer（参照地形）。手キュレーション |
 | `maria_boundaries.csv` | パブリックドメイン（米政府著作物＋IAU 公式命名） | USGS / IAU Gazetteer of Planetary Nomenclature（planetarynames.wr.usgs.gov） |
+
+`landing_sites.csv` と `lunar_pits.csv` は、2026-12-03 に、出典と合わない値が見つかったため公開を停止した。
 
 ## この教材で加えた改変（CC BY 4.0 の「改変の表示」要件のため）
 
@@ -35,7 +36,6 @@
   読み、5×5 画素平均。|緯度|>89.3° は欠測。日照率・傾斜とも**絶対値は文献と単純比較しない**。
 - **`moon_geology_grid.csv`**：USGS 統合地質図のポリゴンを 1°グリッド（64,800 点）に空間結合し、
   相対年代（`relative_age`）、その数値版（`age_index` 1〜5）、海／陸（`区分`）を付与。
-- **`landing_sites.csv`**：公表座標を1つの表に集約（29 件）。座標そのものは未加工。
 - **`isochron_reference.csv`**：Neukum の生産関数＋編年関数から年代ごとのクレーター密度を計算した表（17 行）。
 - **`site_environment.csv`**：`moon_geology_grid.csv`（USGS）と `diviner_global`／`diviner_nighttime`（NASA/UCLA）を
   1°グリッドで結合し、正午の太陽高度・地球の仰角を幾何計算で足した派生物（64,800 行）。新規観測なし。
@@ -43,7 +43,6 @@
   パブリックドメイン）由来の派生物。`slope_deg` は傾斜を計算（基線 ≈ 1.9 km、|lat|≥85° は NaN、相対指標）、
   `elev_m` は同じ標高データを1°セル平均しただけ（基準球 R=1737.4km からの高さ[m]、極域も欠測なし）。
 - **`candidate_regions.csv`**：候補地域8件の緯度経度の箱と理由・弱点（手キュレーション）。座標は USGS/IAU と各ミッション文献。
-- **`lunar_pits.csv`**：溶岩チューブ天窓7件の座標・寸法。Wagner & Robinson (2014) Icarus 237 ほかの公表値を手入力（座標は事実）。
 
 ## 保持のみ（どのノートブックからも参照していない）
 

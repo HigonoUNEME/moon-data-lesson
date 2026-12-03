@@ -247,7 +247,7 @@ REGION_LINES = {
 _FACT_BASIS = """
 値はすべて data/site_environment.csv を、各地域の範囲（lat_min〜lat_max、lon_min〜lon_max）で切り出して集計：
   区分（USGS地質図の海/陸）の割合、earth_elev_deg の最小〜最大、noon_sun_elev_deg、elev_m（LOLA標高）、slope_deg の平均。
-縦孔：data/lunar_pits.csv の Marius Hills Pit（lat 14.09, lon -56.77、opening_m 58、depth_m 40）が範囲内。
+縦孔：Wagner & Robinson (2014) の Table 2 の Marius Hills の縦孔（緯度 14.09、経度 -56.77、開口 58×49 m、深さ 40 m）が範囲内。
 最大の海：data/maria_boundaries.csv の Oceanus Procellarum（radius_km 1296.12 が最大）。
 火砕物・イルメナイト・実績地・資源の記述は、データで確認できないので書かない。
 """

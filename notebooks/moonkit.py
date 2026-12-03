@@ -103,13 +103,14 @@ DATASETS = {
     '温度':             'diviner_global.csv.gz',       # Diviner（現地時間0〜23時の温度カーブ）
     '極域日照':         'lola_polar_illumination.csv',  # LOLA（南極・北極の日照率・永久影率・傾斜 slope_deg）
     '地質':             'moon_geology_grid.csv',       # USGS 統合地質図（1度グリッド。海陸・相対年代の“答え合わせ”用）
-    '着陸地点':         'landing_sites.csv',           # 実在の着陸地点・Artemis候補地・参照地形（手キュレーション）
     '夜の温度':         'diviner_nighttime.csv.gz',    # Diviner 夜の最低温度と異常（岩の多さ＝熱物性の代理。発展・クラスタリング用）
     'アイソクロン':     'isochron_reference.csv',      # クレーター密度→絶対年代の参照表（Neukum PF+編年関数。発展）
     '環境':             'site_environment.csv',        # 全球1度グリッドの環境指標（海陸・温度・地球可視性・傾斜。南極以外も同じ土俵で評価）
     '地域':             'candidate_regions.csv',       # 候補地域アーキタイプ（赤道の海／裏側／溶岩チューブ…。region_type で箱に切り出す）
-    '縦孔':             'lunar_pits.csv',              # 溶岩チューブの天窓（放射線・熱の遮蔽＝長期滞在の候補地）
 }
+
+# 出典と合わない値が見つかったため、公開を停止した表（2026-12-03）。DATASETS には載せない。
+_WITHHELD = {'着陸地点', '縦孔', 'landing_sites.csv', 'lunar_pits.csv'}
 
 _AGE_NAMES = {
     1: '1:Pre-Nectarian(最も古い)', 2: '2:Nectarian', 3: '3:Imbrian',
@@ -121,12 +122,14 @@ def load(key):
     """データセットを日本語キーで読み込んで DataFrame を返す。
 
     使えるキー: 'クレーター' / 'クレーター深さ' / 'クレーター年代' / '温度' / '極域日照'
-              / '地質'（海陸・相対年代の答え合わせ用）/ '着陸地点'（実在の着陸地点）
+              / '地質'（海陸・相対年代の答え合わせ用）
               / '夜の温度'（夜の最低温度と異常。発展・クラスタリング用）
     ファイル名（例 'diviner_global.csv'）を直接渡してもよい。
     """
     fname = DATASETS.get(key, key)
     path = _find('data', fname)
+    if path is None and key in _WITHHELD:
+        raise FileNotFoundError(f'{key} は、出典と合わない値が見つかったため公開を停止した（2026-12-03）。')
     if path is None:
         raise FileNotFoundError(
             f"データが見つかりません: {key}\n"
